@@ -6,6 +6,7 @@ import seaborn as sns
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import roc_auc_score, classification_report
+import json
 
 st.set_page_config(
     page_title="Teen Mental Health Dashboard",
@@ -68,6 +69,20 @@ def create_whatif_profile():
         'gender': 1,
         'social_interaction_level': 0,
     }
+
+def display_notebook_code(notebook_path):
+    with open(notebook_path, 'r', encoding='utf-8') as f:
+        nb = json.load(f)
+    
+    st.header("Notebook Code")
+    for i, cell in enumerate(nb['cells']):
+        if cell['cell_type'] == 'code':
+            code = ''.join(cell['source'])
+            st.subheader(f"Code Cell {i+1}")
+            st.code(code, language='python')
+        elif cell['cell_type'] == 'markdown':
+            md = ''.join(cell['source'])
+            st.markdown(md)
 
 # Page header
 st.title("Teen Mental Health Analysis")
@@ -184,3 +199,6 @@ st.markdown("**Practical insight:** Lowering stress, anxiety, and social media t
 
 st.write("---")
 st.caption("Built with Streamlit using the Teen Mental Health dataset.")
+
+# Display the notebook code
+display_notebook_code("Teen_Mental_Health_Analysis_v2_executed.ipynb")
